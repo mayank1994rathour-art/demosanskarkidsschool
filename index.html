@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sanskar Kids School</title>
+<meta name="claude:search" content="Full multi-page demo website for a fictional school called Sanskar Kids School, Pre-Nursery to Class 5. Dropdown menus for About Us, Academics, Activities and Admissions, plus news, gallery, careers and contact pages, all linked together. Navy and maroon formal theme. Also called a school website template.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f5f6fa; --surface:#fff; --ink:#16213a; --muted:#566178; --line:#dce0ec;
+  --navy:#14284b; --maroon:#8c1d2c; --gold:#e2b04a; --at:#8c1d2c;
+  color-scheme:light; box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c1222;--surface:#141c33;--ink:#eef1f8;--muted:#a3adc4;--line:#26314f;--navy:#0a1020;--at:#ee8a99;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0c1222;--surface:#141c33;--ink:#eef1f8;--muted:#a3adc4;--line:#26314f;--navy:#0a1020;--at:#ee8a99;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16.5px/1.7 Inter,system-ui,sans-serif}
+h1,h2,h3{font-family:Lora,Georgia,serif;margin:0;line-height:1.2}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}.w{max-width:1180px}
+.strip{background:var(--maroon);color:#fff;font-size:.86rem}
+.strip .wrap{padding-top:6px;padding-bottom:6px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.strip a{text-decoration:none;margin-right:16px}.strip a:hover{text-decoration:underline}
+.ann{background:var(--gold);color:#14284b;display:flex;align-items:center;font-weight:600;font-size:.9rem;overflow:hidden}
+.ann b{background:#14284b;color:#fff;padding:6px 14px;white-space:nowrap;position:relative;z-index:1;font-size:.8rem}
+.tk{overflow:hidden;white-space:nowrap;flex:1}.tk div{display:inline-block;padding-left:100%;animation:run 34s linear infinite}
+@keyframes run{to{transform:translateX(-100%)}}
+header{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff;border-bottom:3px solid var(--gold)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:68px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.crest{width:42px;height:42px;border-radius:50%;border:2px solid var(--gold);display:grid;place-items:center;font:700 1.25rem Lora,serif;color:var(--gold)}
+.logo b{display:block;font:700 1.2rem Lora,serif;line-height:1.1}.logo small{opacity:.8;font-size:.76rem}
+.tog{display:none;background:none;color:#fff;border:2px solid var(--gold);border-radius:4px;padding:6px 12px;font:600 .95rem Inter;cursor:pointer}
+.menu{display:flex;gap:2px 16px;list-style:none;margin:0;padding:0;align-items:center;flex-wrap:wrap}
+.menu a,.ddb{text-decoration:none;font:500 .92rem Inter,sans-serif;color:inherit;padding:6px 0;border:0;border-bottom:2px solid transparent;background:none;cursor:pointer;display:block}
+.menu a:hover,.menu a.act,.ddb:hover,.dd.cur .ddb{border-bottom-color:var(--gold)}
+.dd{position:relative}
+.sub{display:none;position:absolute;left:0;top:100%;min-width:240px;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-top:3px solid var(--gold);list-style:none;margin:0;padding:6px 0;box-shadow:0 10px 24px rgba(0,0,0,.2)}
+.dd.open .sub{display:block}
+.sub a{padding:8px 18px;border:0;font-size:.92rem}.sub a:hover{background:var(--bg);color:var(--at)}
+@media (hover:hover) and (min-width:901px){.dd:hover .sub{display:block}}
+.btn{display:inline-block;background:var(--gold);color:#14284b;font:600 .95rem Inter,sans-serif;padding:10px 22px;border-radius:4px;text-decoration:none;border:2px solid var(--gold);cursor:pointer}
+.menu a.btn{padding:8px 16px;color:#14284b}
+.btn.ghost{background:transparent;color:inherit;border-color:currentColor}.btn.dark{background:var(--maroon);border-color:var(--maroon);color:#fff}
+.btn:hover{filter:brightness(1.07)}
+.view{display:none}.view.on{display:block}
+.banner{background:var(--navy);color:#fff;padding:42px 0 38px}
+.crumb{font-size:.86rem;opacity:.8;margin-bottom:8px}.crumb a{text-decoration:none}.crumb a:hover{text-decoration:underline}
+.banner h1{font-size:clamp(1.9rem,5vw,2.8rem)}.banner p{margin:8px 0 0;opacity:.85;max-width:40em}
+.hero{background:var(--navy);color:#fff;padding:64px 0 48px}
+.hero h1{font-size:clamp(2.1rem,5.6vw,3.4rem);max-width:15em;min-height:2.5em}
+.hero p{font-size:1.1rem;max-width:36em;opacity:.9;margin:14px 0 26px;min-height:3.4em}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.dots{display:flex;gap:8px;margin-top:26px}.dots button{width:30px;height:5px;border:0;background:rgba(255,255,255,.35);cursor:pointer;padding:0}.dots button.on{background:var(--gold)}
+.rule{width:64px;height:3px;background:var(--gold);margin:0 0 16px;border:0}
+.band{background:var(--maroon);color:#fff;padding:26px 0}
+.band .cols{gap:16px}.band b{display:block;font:700 1.8rem Lora,serif;color:var(--gold)}
+main section{padding:48px 0 6px}
+h2{font-size:clamp(1.5rem,4vw,2.1rem);margin-bottom:10px}
+.lead{color:var(--muted);max-width:44em;margin:0 0 22px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.two{display:grid;grid-template-columns:1.3fr 1fr;gap:32px;align-items:start}
+.card{background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--maroon);padding:20px;border-radius:4px}
+.card h3{font-size:1.1rem;margin-bottom:6px}.card p{margin:0;color:var(--muted);font-size:.95rem}
+.card a.more{display:inline-block;margin-top:10px;color:var(--at);font-weight:600;text-decoration:none}
+.num{font:700 1.4rem Lora,serif;color:var(--at);display:block;margin-bottom:2px}
+.facts{margin:0;padding:0;list-style:none;border:1px solid var(--line);background:var(--surface);border-radius:4px}
+.facts li{padding:12px 16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px}.facts li:last-child{border:0}
+.tick{margin:0 0 12px;padding-left:20px;color:var(--muted)}.tick li{margin:6px 0}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line)}
+th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line)}th{background:var(--navy);color:#fff;font-weight:600}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;padding:0;list-style:none;counter-reset:s;margin:0 0 20px}
+.steps li{counter-increment:s;background:var(--surface);border:1px solid var(--line);padding:14px 16px;border-radius:4px}
+.steps li::before{content:"Step " counter(s);display:block;font:700 .82rem Inter;color:var(--at)}
+.tile{aspect-ratio:4/3;border-radius:4px;display:flex;align-items:flex-end;padding:14px;color:#fff;font:600 1.02rem Lora,serif;cursor:pointer;border:0;text-align:left;width:100%;text-decoration:none}
+.t1{background:linear-gradient(135deg,#14284b,#3a5a93)}.t2{background:linear-gradient(135deg,#8c1d2c,#c4566a)}.t3{background:linear-gradient(135deg,#2b4a7a,#6f8fc4)}.t4{background:linear-gradient(135deg,#6e1522,#a8384a)}.t5{background:linear-gradient(135deg,#0f1f3b,#2f4d80)}.t6{background:linear-gradient(135deg,#9a7421,#d9ae55)}
+.tile:hover{filter:brightness(1.12)}
+.notice{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--maroon);padding:6px 20px;border-radius:4px}
+.notice div{padding:10px 0;border-bottom:1px solid var(--line)}.notice div:last-child{border:0}.notice b{color:var(--at)}
+.stars{color:#c9921b;letter-spacing:2px}
+form{display:grid;gap:12px;max-width:520px;background:var(--surface);border:1px solid var(--line);padding:22px;border-radius:4px}
+label{display:grid;gap:4px;font-weight:600;font-size:.92rem}
+input,select,textarea{font:inherit;padding:10px 12px;border:1.5px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink);width:100%}
+.res{margin:0;padding:10px 14px;border-left:4px solid var(--maroon);background:var(--bg);display:none}
+.map{min-height:220px;border:1px dashed var(--muted);border-radius:4px;display:grid;place-items:center;text-align:center;padding:20px;color:var(--muted);background:var(--surface)}
+.lb{position:fixed;inset:0;z-index:50;background:rgba(6,12,26,.93);display:flex;align-items:center;justify-content:center;padding:20px}.lb[hidden]{display:none}
+.lb .big{width:min(880px,84vw);aspect-ratio:4/3;max-height:78vh;display:grid;place-items:center;text-align:center;color:#fff;border:3px solid var(--gold);border-radius:6px;padding:20px}
+.lb .big p{margin:0;font:600 clamp(1.4rem,3.5vw,2.1rem) Lora,serif}.lb .big small{display:block;opacity:.8;margin-top:8px}
+.lb button{background:var(--gold);color:#14284b;border:0;border-radius:50%;width:44px;height:44px;font-size:1.5rem;font-weight:700;cursor:pointer;flex:0 0 auto;margin:0 6px}
+.lb .x{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));right:16px;margin:0}
+footer{background:var(--navy);color:#c3cce2;padding:38px 0 22px;margin-top:60px;font-size:.92rem}
+footer .cols{gap:26px}footer b{font:700 1.1rem Lora,serif;color:#fff;display:block;margin-bottom:6px}
+footer a{display:block;text-decoration:none;margin:3px 0}footer a:hover{color:var(--gold)}
+.cp{border-top:1px solid rgba(255,255,255,.18);margin-top:24px;padding-top:14px;font-size:.85rem}
+@media (max-width:900px){
+  .tog{display:block}.menu{display:none;width:100%;flex-direction:column;align-items:stretch;padding-bottom:10px}.menu.show{display:flex}
+  .sub{position:static;box-shadow:none;border:0;background:rgba(255,255,255,.08);color:#fff}.sub a:hover{background:rgba(255,255,255,.12);color:var(--gold)}
+  .two{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.tk{white-space:normal}.tk div{animation:none;padding:6px 12px}}
+</style>
+<noscript><style>.view{display:block}</style></noscript>
+</head>
+<body>
+<div class="strip"><div class="wrap w"><span><a href="#parent-login">Parent Login</a><a href="#student-login">Student Login</a><a href="#fee-payment">Fee Payment</a></span><span>+91 00000 00000 &nbsp;|&nbsp; info@sanskarkids.example</span></div></div>
+<div class="ann"><b>ANNOUNCEMENT</b><div class="tk"><div>Admissions open for the 2027–28 session &nbsp;•&nbsp; Summer enrichment programme &nbsp;•&nbsp; Registrations now open &nbsp;•&nbsp; Annual Day practice begins next month</div></div></div>
+<header>
+  <div class="wrap w">
+    <a class="logo" href="#home"><span class="crest">S</span><span><b>Sanskar Kids School</b><small>Values. Learning. Joy.</small></span></a>
+    <button class="tog" id="tog" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <ul class="menu" id="menu">
+      <li><a href="#home">Home</a></li>
+      <li class="dd" data-g="about mission director infrastructure rules transfer-certificate"><button class="ddb" type="button" aria-expanded="false">About Us ▾</button><ul class="sub">
+        <li><a href="#about">About School</a></li><li><a href="#mission">Mission &amp; Vision</a></li><li><a href="#director">From Director’s Desk</a></li><li><a href="#infrastructure">Infrastructure</a></li><li><a href="#rules">School Rules</a></li><li><a href="#transfer-certificate">Transfer Certificate</a></li></ul></li>
+      <li class="dd" data-g="teachers-training books assessment evaluation holidays"><button class="ddb" type="button" aria-expanded="false">Academics ▾</button><ul class="sub">
+        <li><a href="#teachers-training">Teachers Training</a></li><li><a href="#books">Books Prescribed</a></li><li><a href="#assessment">Assessment Schedule</a></li><li><a href="#evaluation">Evaluation &amp; Promotion</a></li><li><a href="#holidays">List of Holidays</a></li></ul></li>
+      <li class="dd" data-g="sports performing-arts house-system"><button class="ddb" type="button" aria-expanded="false">Activities ▾</button><ul class="sub">
+        <li><a href="#sports">Sports</a></li><li><a href="#performing-arts">Performing Arts</a></li><li><a href="#house-system">House System</a></li></ul></li>
+      <li class="dd" data-g="enquiry procedure uniform"><button class="ddb" type="button" aria-expanded="false">Admissions ▾</button><ul class="sub">
+        <li><a href="#enquiry">Online Application Enquiry</a></li><li><a href="#procedure">Procedure</a></li><li><a href="#uniform">School Uniform</a></li></ul></li>
+      <li><a href="#news">News &amp; Events</a></li><li><a href="#gallery">Gallery</a></li><li><a href="#careers">Careers</a></li><li><a href="#contact">Contact Us</a></li>
+      <li><a class="btn" href="#enquiry">Admission Open</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+<div class="view" data-v="home">
+  <div class="hero"><div class="wrap"><hr class="rule" style="margin-left:0"><h1 id="hh"></h1><p id="hp"></p>
+    <div class="btns"><a class="btn" href="#enquiry">Admission Open</a><a class="btn ghost" href="#about">Know more</a></div><div class="dots" id="dots"></div></div></div>
+  <div class="band"><div class="wrap"><div class="cols"><div><b>16 Years</b>of trust and care</div><div><b>100%</b>child-safe campus</div><div><b>20 : 1</b>student–teacher ratio</div><div><b>420+</b>happy students</div></div></div></div>
+  <section><div class="wrap two">
+    <div><h2>About Sanskar Kids School</h2><p class="lead">Founded in 2010, Sanskar Kids School gives children from Pre-Nursery to Class 5 a safe, structured and affectionate start to learning. Our classrooms are warm, our teachers are trained and patient, and our curriculum balances academics with good habits and cultural values.</p><a class="btn dark" href="#about">Learn more</a></div>
+    <div class="cols" style="grid-template-columns:1fr"><div class="card"><h3>Origin &amp; History</h3><p>How a small neighbourhood school grew into a trusted name.</p><a class="more" href="#about">Read more →</a></div><div class="card"><h3>Mission &amp; Vision</h3><p>Confident, courteous and curious children with strong values.</p><a class="more" href="#mission">Read more →</a></div></div>
+  </div></section>
+  <section><div class="wrap"><h2>News and events</h2><p class="lead">Life at Sanskar Kids School, one celebration at a time.</p>
+    <div class="cols"><div class="card"><h3>Academic Excellence</h3><p>Activity-based lessons and reading weeks across all classes.</p><a class="more" href="#news">Learn more →</a></div><div class="card"><h3>Annual Sports Meet</h3><p>Races, relays and fun games for every age group.</p><a class="more" href="#news">Learn more →</a></div><div class="card"><h3>Traditional Dance</h3><p>Folk and classical performances by our young artists.</p><a class="more" href="#news">Learn more →</a></div><div class="card"><h3>School Events</h3><p>Festivals, fancy dress and Annual Day through the year.</p><a class="more" href="#news">Learn more →</a></div></div></div></section>
+  <section><div class="wrap two">
+    <div><h2>E-circular and notices</h2><div class="notice"><div><b>10 Jan</b> &nbsp; Parent–teacher meeting for Classes 1 to 5</div><div><b>20 Jan</b> &nbsp; Admission forms available at the office</div><div><b>26 Jan</b> &nbsp; Republic Day celebration at school</div></div><p style="margin-top:12px"><a href="#holidays" style="color:var(--at);font-weight:600">View holiday calendar →</a></p></div>
+    <form data-demo="Thank you. Our admissions team will call you soon (demo)."><h3>Enquiry form</h3><label>Admission for class<select required><option value="">Select</option><option>Pre-Nursery</option><option>Nursery</option><option>KG</option><option>Class 1</option><option>Class 2</option><option>Class 3</option><option>Class 4</option><option>Class 5</option></select></label><label>Mobile number<input type="tel" required></label><button class="btn dark" type="submit">Submit</button><p class="res" role="status"></p></form>
+  </div></section>
+  <section><div class="wrap"><h2>Activities</h2><div class="cols"><a class="tile t1" href="#sports">Sports &amp; Physical Education</a><a class="tile t2" href="#performing-arts">Performing Arts &amp; Culture</a><a class="tile t3" href="#house-system">House System &amp; Leadership</a><a class="tile t4" href="#news">Life at Sanskar</a></div></div></section>
+  <section><div class="wrap two"><div class="tile t5" style="aspect-ratio:16/9;cursor:default">Director’s photo placeholder</div><div><h2>Message from the Director</h2><p class="lead">Every child arrives with a bright spark. Our task is to protect it, guide it and help it grow, hand in hand with parents.</p><a class="btn dark" href="#director">Read message</a></div></div></section>
+  <section><div class="wrap"><h2>Parent endorsements</h2><div class="cols">
+    <div class="card"><div class="stars">★★★★★</div><p>My child loves going to school, and the safe campus gives us real peace of mind.</p><p style="margin-top:8px;color:var(--ink);font-weight:600">Parent One</p></div>
+    <div class="card"><div class="stars">★★★★★</div><p>The teachers are patient and supportive. Our son has gained a lot of confidence.</p><p style="margin-top:8px;color:var(--ink);font-weight:600">Parent Two</p></div>
+    <div class="card"><div class="stars">★★★★★</div><p>A good balance of studies, play and values. It feels like a second home.</p><p style="margin-top:8px;color:var(--ink);font-weight:600">Parent Three</p></div>
+  </div></div></section>
+</div>
+</main>
+
+<footer><div class="wrap"><div class="cols">
+  <div><b>Sanskar Kids School</b>Values. Learning. Joy.<br>Pre-Nursery to Class 5.</div>
+  <div><b>Address</b>Demo Road, Near Main Market,<br>Kanpur (U.P.) 208000<br>+91 00000 00000<br>Admissions: +91 00000 00001<br>info@sanskarkids.example</div>
+  <div><b>Useful links</b><a href="#home">Home</a><a href="#about">About Us</a><a href="#infrastructure">Infrastructure</a><a href="#enquiry">Admissions</a><a href="#contact">Contact Us</a></div>
+  <div><b>Connect with us</b>Facebook: @sanskarkids<br>Instagram: @sanskarkids<br>(demo handles)</div>
+</div><div class="cp">© 2026 Sanskar Kids School. Demo website, all details are fictional.</div></div></footer>
+
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <button class="x" id="lbx" type="button" aria-label="Close">✕</button><button id="lbp" type="button" aria-label="Previous photo">‹</button>
+  <div class="big" id="lbbig"><div><p id="lbc"></p><small>Photo placeholder</small></div></div><button id="lbn" type="button" aria-label="Next photo">›</button>
+</div>
+
+<script>
+(function(){
+var C=(t,x)=>`<div class="card"><h3>${t}</h3><p>${x}</p></div>`,G=a=>`<div class="cols">${a.join('')}</div>`,
+L=a=>`<ul class="tick">${a.map(x=>`<li>${x}</li>`).join('')}</ul>`,
+T=(h,r)=>`<div class="tw"><table><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr>${r.map(y=>`<tr>${y.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</table></div>`,
+S=a=>`<ol class="steps">${a.map(x=>`<li>${x}</li>`).join('')}</ol>`,
+F=(m,b,f)=>`<form data-demo="${m}">${f}<button class="btn dark" type="submit">${b}</button><p class="res" role="status"></p></form>`,
+I=(l,t)=>`<label>${l}<input ${t||''} required></label>`,
+CL='<select required><option value="">Select</option><option>Pre-Nursery</option><option>Nursery</option><option>KG</option><option>Class 1</option><option>Class 2</option><option>Class 3</option><option>Class 4</option><option>Class 5</option></select>',
+H=(t,x)=>`<h2>${t}</h2><p class="lead">${x}</p>`;
+var P={
+'about':['About Us','About School','Our story and what we stand for',`<div class="two"><div>${H('Origin and history','Sanskar Kids School began in 2010 with a simple belief: young children learn best when they feel safe, respected and encouraged. From a handful of students in a small building, we have grown into a school of over 420 children, serving families from Pre-Nursery to Class 5.')}<p class="lead">Our curriculum is structured yet joyful, with equal care for reading, numbers, manners and creativity.</p></div><ul class="facts"><li><span>Established</span><b>2010</b></li><li><span>Classes</span><b>Pre-Nursery to 5</b></li><li><span>Students</span><b>420+</b></li><li><span>Medium</span><b>English and Hindi</b></li><li><span>Ratio</span><b>20 : 1</b></li></ul></div>`],
+'mission':['About Us','Mission & Vision','What guides every decision we make',G([C('Mission','To provide a nurturing, secure and joyful environment where every child builds strong foundations.'),C('Vision','To raise confident, courteous and curious children who carry strong values wherever they go.'),C('Core values','Respect, honesty, kindness, discipline and gratitude.')])],
+'director':['About Us','From Director’s Desk','A message to our parents',`<div class="card"><h3>Dear parents,</h3><br><p>Every child arrives with a bright spark. Our task is to protect it, guide it and help it grow. In the early years, habits, manners and curiosity are formed, so we work hand in hand with you to make each child feel safe and confident. Thank you for trusting us with your most precious learners.</p><p style="margin-top:12px;color:var(--ink);font-weight:600">Director Name</p></div>`],
+'infrastructure':['About Us','Infrastructure','A comfortable, secure and well-equipped campus',G([C('Bright classrooms','Spacious, well-lit rooms with child-friendly furniture.'),C('Smart learning aids','Digital boards and audio-visual lessons.'),C('Activity room','Art, craft, music and dance in a dedicated space.'),C('Safe play area','Soft-surface zone with swings and slides.'),C('Library corner','Picture books and story sessions for every class.'),C('CCTV and security','Round-the-clock coverage and controlled entry.'),C('Transport','School vans with attendants across the city.'),C('Hygiene and water','Child-sized washrooms and filtered water.')])],
+'rules':['About Us','School Rules','Simple rules for a happy, safe school',L(['Students must reach school before the first bell and wear the full uniform.','Parents must carry the school diary and the ID card at pick-up.','Children are handed over only to authorised persons.','Mobile phones and valuables are not allowed in class.','Please inform the class teacher in writing for any absence.','Respect for teachers, staff and classmates is expected at all times.','Fees must be paid by the 10th of every month.','Damage to school property will be charged to the parents.'])],
+'transfer-certificate':['About Us','Transfer Certificate','How to apply for a Transfer Certificate',`<p class="lead">A Transfer Certificate (TC) is issued when a child leaves the school.</p>${S(['Submit a written application to the office.','Clear all fee and library dues.','Fill the TC request form.','Collect the TC within 7 working days.'])}<p class="lead">For urgent cases please speak to the school office.</p>`],
+'teachers-training':['Academics','Teachers Training','Well-trained teachers make the biggest difference',T(['Programme','Frequency'],[['Early childhood care workshop','Every year'],['Phonics and language teaching','Every year'],['Child safety and first aid','Every year'],['Classroom management','Twice a year'],['Technology in the classroom','Every year']])],
+'books':['Academics','Books Prescribed','Books and materials for each class',T(['Class','Books and materials'],[['Pre-Nursery','Picture book, rhymes book, activity kit'],['Nursery and KG','Alphabet, numbers, writing practice, drawing book'],['Class 1 and 2','English, Hindi, Mathematics, EVS, Art'],['Class 3 to 5','English, Hindi, Mathematics, EVS, Computer, GK']])+'<p class="lead" style="margin-top:14px">Book lists are shared at the time of admission.</p>'],
+'assessment':['Academics','Assessment Schedule','When and how we assess',T(['Term','Month','Type'],[['Term 1','July','Unit test and activities'],['Half-yearly','September','Written and oral'],['Term 3','December','Unit test and projects'],['Annual','March','Written and oral']])],
+'evaluation':['Academics','Evaluation & Promotion','Learning without exam pressure',L(['Continuous assessment through classwork, activities and projects.','Grades are given for academics and for co-curricular areas.','Children are promoted on their overall performance.','Extra support is given to children who need it.','Report cards are shared in parent–teacher meetings.'])],
+'holidays':['Academics','List of Holidays','Holiday list for the session (dates as per school calendar)',T(['Holiday','Period'],[['Republic Day','26 January'],['Holi','March'],['Summer vacation','June'],['Independence Day','15 August'],['Gandhi Jayanti','2 October'],['Diwali break','As per calendar'],['Winter break','25 December to 1 January']])],
+'sports':['Activities','Sports','Active children are happy children',G([C('Physical education','Daily PE period with stretches, games and drills.'),C('Annual Sports Meet','Races, relays and fun events for all classes.'),C('Yoga and fitness','Weekly yoga for focus and flexibility.')])],
+'performing-arts':['Activities','Performing Arts','A stage for every child',G([C('Music','Singing, rhymes and simple instruments.'),C('Dance','Folk, classical and group performances.'),C('Drama','Role play and short plays to build confidence.'),C('Art and craft','Drawing, painting and clay work.')])],
+'house-system':['Activities','House System','Teamwork, leadership and friendly competition',G([C('Ganga House','Blue house. Calm and determined.'),C('Yamuna House','Yellow house. Bright and cheerful.'),C('Saraswati House','White house. Wise and creative.'),C('Narmada House','Red house. Bold and energetic.')])+'<p class="lead" style="margin-top:16px">Every child belongs to a house and earns points for the house throughout the year.</p>'],
+'enquiry':['Admissions','Online Application Enquiry','Admission Open 2027–28',F('Thank you. Your application enquiry has been received (demo).','Submit enquiry',I('Child’s name')+I('Parent’s name')+I('Mobile number','type="tel"')+`<label>Admission for class${CL}</label>`)+'<p class="lead" style="margin-top:12px">This is a demo form. No data is saved.</p>'],
+'procedure':['Admissions','Procedure','Simple steps to join our school',S(['Fill the online enquiry form.','Visit the school and meet the Principal.','Submit documents and pay the fee.','Receive the admission confirmation.'])+'<h2>Documents required</h2>'+L(['Birth certificate of the child','Two passport-size photographs','Address proof of parents','Aadhaar card of child and parents','Transfer certificate (for Class 1 onwards)'])],
+'uniform':['Admissions','School Uniform','Uniform details for all classes',T(['','Summer','Winter'],[['Boys','Checked shirt, navy shorts, black shoes','Navy blazer and sweater over summer wear'],['Girls','Checked frock, white socks, black shoes','Navy blazer and sweater over summer wear']])+'<p class="lead" style="margin-top:14px">Uniform is available at the school store.</p>'],
+'news':['','News & Events','Celebrations, competitions and achievements',G([C('Academic Excellence','Reading weeks, spelling bees and maths games.'),C('Sports & Physical Development','Daily play and regular fitness activities.'),C('School Events','Fancy dress, festivals and Annual Day.'),C('Annual Sports Meet','Our biggest sports day of the year.'),C('Traditional Dance','Folk dance showcase by Classes 1 to 5.'),C('Summer Enrichment','Art, craft and story camps in the break.')])],
+'gallery':['','Gallery','Moments from school life. Click any photo to view it larger.',G(['Morning assembly','Annual Day','Classroom activity','Art and craft','Sports Day','Festival celebration'].map((x,i)=>`<button class="tile t${i+1}" data-g type="button">${x}</button>`))],
+'careers':['','Careers','Join our team of caring educators',T(['Position','Qualification'],[['Pre-Primary Teacher','Graduate with ECCEd or NTT'],['Primary Teacher (English)','Graduate with B.Ed.'],['Art and Craft Teacher','Diploma or degree in fine arts'],['Front Office Executive','Graduate with good communication']])+'<p class="lead" style="margin-top:14px">Send your CV to careers@sanskarkids.example</p>'],
+'contact':['','Contact Us','We would love to hear from you',`<div class="two"><div class="card"><h3>Sanskar Kids School</h3><br><p>Demo Road, Near Main Market, Kanpur (U.P.) 208000</p><p style="margin-top:8px">Phone: +91 00000 00000<br>Admissions office: +91 00000 00001<br>Email: info@sanskarkids.example</p><p style="margin-top:8px">Office hours: Monday to Saturday, 8:00 am to 2:00 pm</p></div><div class="map">Map placeholder.<br>A Google Map can be embedded here.</div></div>`],
+'parent-login':['','Parent Login','Demo page. Login is not active.',F('Demo only. Parent login is not active.','Login',I('Registered mobile number','type="tel"')+I('Password','type="password"'))],
+'student-login':['','Student Login','Demo page. Login is not active.',F('Demo only. Student login is not active.','Login',I('Admission number')+I('Password','type="password"'))],
+'fee-payment':['','Fee Payment','Demo page. Payments are not active.',F('Demo only. Online fee payment is not active.','Proceed',I('Admission number')+`<label>Class${CL}</label>`)]
+};
+var main=document.querySelector('main');
+Object.keys(P).forEach(k=>{var p=P[k],d=document.createElement('div');d.className='view';d.setAttribute('data-v',k);
+ d.innerHTML=`<div class="banner"><div class="wrap"><div class="crumb"><a href="#home">Home</a> / ${p[0]?p[0]+' / ':''}${p[1]}</div><h1>${p[1]}</h1><p>${p[2]}</p></div></div><section><div class="wrap">${p[3]}</div></section>`;main.appendChild(d)});
+var views=document.querySelectorAll('.view'),links=document.querySelectorAll('.menu a'),dds=document.querySelectorAll('.dd'),menu=document.getElementById('menu'),tog=document.getElementById('tog');
+function closeDD(){dds.forEach(d=>{d.classList.remove('open');d.querySelector('.ddb').setAttribute('aria-expanded','false')})}
+function show(){var h=(location.hash||'#home').slice(1);if(h!=='home'&&!P[h])h='home';
+ views.forEach(v=>v.classList.toggle('on',v.getAttribute('data-v')===h));
+ links.forEach(a=>a.classList.toggle('act',a.getAttribute('href')==='#'+h&&!a.classList.contains('btn')));
+ dds.forEach(d=>d.classList.toggle('cur',(' '+d.getAttribute('data-g')+' ').indexOf(' '+h+' ')>-1));
+ closeDD();menu.classList.remove('show');tog.setAttribute('aria-expanded','false');closeLb();
+ document.title=(h==='home'?'':P[h][1]+' | ')+'Sanskar Kids School';window.scrollTo(0,0)}
+dds.forEach(d=>d.querySelector('.ddb').addEventListener('click',e=>{e.stopPropagation();var o=d.classList.contains('open');closeDD();if(!o){d.classList.add('open');e.currentTarget.setAttribute('aria-expanded','true')}}));
+document.addEventListener('click',e=>{if(!e.target.closest('.dd'))closeDD()});
+tog.addEventListener('click',()=>{var s=menu.classList.toggle('show');tog.setAttribute('aria-expanded',s)});
+var lb=document.getElementById('lb'),big=document.getElementById('lbbig'),tiles=[],cur=0,last=null;
+function open(i){tiles=[].slice.call(document.querySelectorAll('.view.on [data-g]'));cur=(i+tiles.length)%tiles.length;var t=tiles[cur];
+ big.className='big '+(t.className.match(/t\d/)||['t1'])[0];document.getElementById('lbc').textContent=t.textContent;lb.hidden=false;document.getElementById('lbx').focus()}
+function closeLb(){if(!lb.hidden){lb.hidden=true;if(last)last.focus()}}
+document.addEventListener('click',e=>{var t=e.target.closest('[data-g].tile');if(t){last=t;tiles=[].slice.call(document.querySelectorAll('.view.on [data-g]'));open(tiles.indexOf(t))}});
+document.getElementById('lbx').onclick=closeLb;document.getElementById('lbp').onclick=()=>open(cur-1);document.getElementById('lbn').onclick=()=>open(cur+1);
+lb.addEventListener('click',e=>{if(e.target===lb)closeLb()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeDD();closeLb()}if(lb.hidden)return;if(e.key==='ArrowLeft')open(cur-1);if(e.key==='ArrowRight')open(cur+1)});
+document.addEventListener('submit',e=>{var f=e.target.closest('form[data-demo]');if(!f)return;e.preventDefault();var r=f.querySelector('.res'),ok=[].every.call(f.querySelectorAll('input,select'),x=>x.value.trim());
+ r.style.display='block';r.textContent=ok?f.getAttribute('data-demo'):'Please fill in all the fields.';if(ok)f.reset()});
+var sl=[['Sixteen years of trust, learning and care.','A safe and joyful beginning for children from Pre-Nursery to Class 5.'],['Inspiring young minds for a brighter tomorrow.','Curious questions, patient teachers and activities that make learning stick.'],['Education beyond books, growth beyond classrooms.','Sports, arts and values woven into every school week.'],['Holistic development for every child.','Mind, body, manners and creativity, nurtured together.']],
+ hh=document.getElementById('hh'),hp=document.getElementById('hp'),dots=document.getElementById('dots'),si=0,tm;
+function setS(i){si=i;hh.textContent=sl[i][0];hp.textContent=sl[i][1];[].forEach.call(dots.children,(b,j)=>b.classList.toggle('on',j===i))}
+sl.forEach((s,i)=>{var b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Slide '+(i+1));b.onclick=()=>{setS(i)};dots.appendChild(b)});
+setS(0);if(!matchMedia('(prefers-reduced-motion:reduce)').matches)tm=setInterval(()=>setS((si+1)%sl.length),5500);
+window.addEventListener('hashchange',show);show();
+})();
+</script>
+</body>
+</html>
